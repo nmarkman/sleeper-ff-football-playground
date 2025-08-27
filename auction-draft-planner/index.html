@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Draft Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏈 Auction Draft Planner</h1>
+            <div class="budget-controls">
+                <label for="starting-budget">Starting Budget: $</label>
+                <input type="number" id="starting-budget" value="183" min="0" max="1000">
+                <button id="reset-btn">Reset All</button>
+            </div>
+            <div class="budget-display">
+                <div class="budget-info">
+                    <span>Remaining Budget: $<span id="remaining-budget">200</span></span>
+                    <span>Spent: $<span id="spent-budget">0</span></span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="roster-section">
+                <h2>My Roster</h2>
+                <div class="roster-grid">
+                    <!-- QB Slots -->
+                    <div class="position-group">
+                        <h3>Quarterbacks (2)</h3>
+                        <div class="slots">
+                            <div class="slot qb-slot" data-position="QB" data-slot="1">
+                                <div class="slot-header">QB 1</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot qb-slot" data-position="QB" data-slot="2">
+                                <div class="slot-header">QB 2</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RB Slots -->
+                    <div class="position-group">
+                        <h3>Running Backs (2)</h3>
+                        <div class="slots">
+                            <div class="slot rb-slot" data-position="RB" data-slot="1">
+                                <div class="slot-header">RB 1</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot rb-slot" data-position="RB" data-slot="2">
+                                <div class="slot-header">RB 2</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WR Slots -->
+                    <div class="position-group">
+                        <h3>Wide Receivers (2)</h3>
+                        <div class="slots">
+                            <div class="slot wr-slot" data-position="WR" data-slot="1">
+                                <div class="slot-header">WR 1</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot wr-slot" data-position="WR" data-slot="2">
+                                <div class="slot-header">WR 2</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TE Slots -->
+                    <div class="position-group">
+                        <h3>Tight Ends (1)</h3>
+                        <div class="slots">
+                            <div class="slot te-slot" data-position="TE" data-slot="1">
+                                <div class="slot-header">TE 1</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FLEX Slots -->
+                    <div class="position-group">
+                        <h3>Flex (2) - RB/WR/TE</h3>
+                        <div class="slots">
+                            <div class="slot flex-slot" data-position="FLEX" data-slot="1">
+                                <div class="slot-header">FLEX 1</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot flex-slot" data-position="FLEX" data-slot="2">
+                                <div class="slot-header">FLEX 2</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bench Slots -->
+                    <div class="position-group">
+                        <h3>Bench (6)</h3>
+                        <div class="slots bench-slots">
+                            <div class="slot bench-slot" data-position="BENCH" data-slot="1">
+                                <div class="slot-header">Bench 1</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot bench-slot" data-position="BENCH" data-slot="2">
+                                <div class="slot-header">Bench 2</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot bench-slot" data-position="BENCH" data-slot="3">
+                                <div class="slot-header">Bench 3</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot bench-slot" data-position="BENCH" data-slot="4">
+                                <div class="slot-header">Bench 4</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot bench-slot" data-position="BENCH" data-slot="5">
+                                <div class="slot-header">Bench 5</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                            <div class="slot bench-slot" data-position="BENCH" data-slot="6">
+                                <div class="slot-header">Bench 6</div>
+                                <div class="slot-content empty">Empty</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="players-section">
+                <h2>Available Players</h2>
+                <div class="search-control">
+                    <input type="text" id="player-search" placeholder="Search players...">
+                </div>
+                <div class="players-controls">
+                    <select id="position-filter">
+                        <option value="">All Positions</option>
+                        <option value="QB">QB</option>
+                        <option value="RB">RB</option>
+                        <option value="WR">WR</option>
+                        <option value="TE">TE</option>
+                    </select>
+                    <div class="budget-filter">
+                        <label for="max-price">Max Price: $<span id="budget-range-display">70</span></label>
+                        <input type="range" id="max-price" min="0" max="70" value="70" class="slider">
+                    </div>
+                    <button id="clear-filters-btn" class="btn btn-clear">Clear Filters</button>
+                    <button id="restore-players-btn" class="btn btn-restore">Restore Removed Players (<span id="removed-count">0</span>)</button>
+                </div>
+                <div class="players-list" id="players-list">
+                    <!-- Players will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
